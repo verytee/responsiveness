@@ -1,6 +1,6 @@
 # Responsive Website Checker
 
-A browser-based tool for checking a website at phone, tablet, laptop and desktop sizes. The previews are interactive, and each device can be brought to the front and viewed at different zoom levels.
+I was tired of looking for suitable responsiveness checkers online that I developed a browser-based tool for checking a website at phone, tablet, laptop and desktop sizes. The previews are interactive, and each device can be brought to the front and viewed at different zoom levels.
 
 The tool can also download the device lineup as a transparent WebP image.
 
