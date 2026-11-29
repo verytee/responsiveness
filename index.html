@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Preview your website across different screen sizes.">
+    <title>Responsive Website Check</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="intro" aria-label="Website preview">
+        <form class="url-form" id="preview-form" novalidate>
+          <div class="input-group">
+            <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 13.5a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.4M14 10.5a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1l1.4-1.4" stroke-linecap="round"/></svg>
+            <input id="website-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://verityallison.co.uk" aria-label="Website URL" aria-describedby="url-help url-error" required>
+            <button type="submit">Preview website <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <p class="form-help" id="url-help"><span aria-hidden="true">&#9670;</span> Enter an HTTPS address, or a domain to use HTTPS automatically.</p>
+          <p class="form-error" id="url-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="previews" aria-label="Device previews">
+        <div class="control-bar" tabindex="0" role="region" aria-label="Preview controls, scroll horizontally to see all controls">
+          <div class="device-controls" role="group" aria-label="Bring a device to the front">
+            <button type="button" data-device="desktop" aria-pressed="false">Desktop <span>1920 &times; 1080</span></button>
+            <button type="button" data-device="laptop" aria-pressed="false">Laptop <span>1366 &times; 768</span></button>
+            <button type="button" data-device="tablet" aria-pressed="false">Tablet <span>768 &times; 1024</span></button>
+            <button type="button" data-device="phone" aria-pressed="true">Phone <span>390 &times; 844</span></button>
+          </div>
+
+          <div class="preview-actions">
+            <div class="zoom-controls" role="group" aria-label="Layout zoom">
+              <span>Layout zoom</span>
+              <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+              <output id="zoom-value" aria-live="polite">100%</output>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-reset">Reset</button>
+            </div>
+            <button type="button" id="download-preview" disabled>Download WebP</button>
+          </div>
+        </div>
+        <p class="form-error" id="download-error" role="alert" hidden></p>
+
+        <div class="stage-scroll" tabindex="0" role="region" aria-label="Device previews, scroll horizontally to see all devices">
+          <div class="device-stage">
+            <div class="device desktop" data-device="desktop">
+              <div class="preview-area" data-width="1920" data-height="1080">
+                <iframe title="Desktop preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <div class="empty-state"><span class="empty-icon" aria-hidden="true">+</span><span>Your preview will appear here</span></div>
+              </div>
+            </div>
+            <div class="device laptop" data-device="laptop">
+              <div class="preview-area" data-width="1366" data-height="768">
+                <iframe title="Laptop preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <div class="empty-state"><span class="empty-icon" aria-hidden="true">+</span><span>Your preview will appear here</span></div>
+              </div>
+            </div>
+            <div class="device tablet" data-device="tablet">
+              <div class="preview-area" data-width="768" data-height="1024">
+                <iframe title="Tablet preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <div class="empty-state"><span class="empty-icon" aria-hidden="true">+</span><span>Tablet preview</span></div>
+              </div>
+            </div>
+            <div class="device phone is-front" data-device="phone">
+              <div class="preview-area" data-width="390" data-height="844">
+                <iframe title="Phone preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <div class="empty-state"><span class="empty-icon" aria-hidden="true">+</span><span>Phone preview</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Made with love by <a href="https://verityallison.co.uk/" target="_blank" rel="noopener noreferrer nofollow">Verity Allison</a></p>
+      <p>If you find this tool useful, please credit and recommend us.</p>
+    </footer>
+  </body>
+</html>
