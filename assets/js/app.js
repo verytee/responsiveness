@@ -2,7 +2,8 @@ const form = document.querySelector("#preview-form");
 const input = document.querySelector("#website-url");
 const error = document.querySelector("#url-error");
 const previewAreas = document.querySelectorAll(".preview-area");
-const deviceButtons = document.querySelectorAll(".device-controls button");
+const deviceButtons = document.querySelectorAll(".device-select");
+const deviceToggles = document.querySelectorAll(".device-toggle");
 const devices = document.querySelectorAll(".device");
 const stage = document.querySelector(".device-stage");
 const downloadButton = document.querySelector("#download-preview");
@@ -59,6 +60,31 @@ for (const button of deviceButtons) {
   });
 }
 
+for (const toggle of deviceToggles) {
+  toggle.addEventListener("click", () => {
+    const deviceName = toggle.dataset.device;
+    const device = [...devices].find((item) => item.dataset.device === deviceName);
+    const select = [...deviceButtons].find((button) => button.dataset.device === deviceName);
+    const isVisible = !device.hidden;
+
+    device.hidden = isVisible;
+    select.disabled = isVisible;
+    toggle.textContent = isVisible ? "+" : "\u00d7";
+    toggle.setAttribute("aria-label", `${isVisible ? "Restore" : "Remove"} ${deviceName} preview`);
+    toggle.title = `${isVisible ? "Restore" : "Remove"} ${deviceName} preview`;
+    stage.classList.toggle(`${deviceName}-hidden`, isVisible);
+
+    if (isVisible && device.classList.contains("is-front")) {
+      const next = [...deviceButtons].find((button) => !button.disabled);
+      if (next) next.click();
+      else {
+        device.classList.remove("is-front");
+        select.setAttribute("aria-pressed", "false");
+      }
+    }
+  });
+}
+
 function showUrlError(message) {
   error.textContent = message;
   error.hidden = false;
@@ -100,6 +126,7 @@ function maskDevices(context, bounds) {
   context.beginPath();
 
   for (const device of devices) {
+    if (device.hidden) continue;
     const rect = device.getBoundingClientRect();
     const x = rect.left - bounds.left;
     const y = rect.top - bounds.top;

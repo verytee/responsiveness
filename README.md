@@ -14,6 +14,7 @@ The tool can also download the device lineup as a transparent WebP image.
   - Tablet: 768 x 1024
   - Phone: 390 x 844
 - Bring any device preview to the front.
+- Remove or restore each device preview. The lineup rearranges when Desktop or Laptop is removed.
 - Zoom the layout from 50% to 200%.
 - Interact with links and controls inside websites that allow iframe embedding.
 - Download the device lineup as `responsive-preview.webp` with a transparent background.

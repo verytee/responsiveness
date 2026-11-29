@@ -29,10 +29,22 @@
       <section class="previews" aria-label="Device previews">
         <div class="control-bar" tabindex="0" role="region" aria-label="Preview controls, scroll horizontally to see all controls">
           <div class="device-controls" role="group" aria-label="Bring a device to the front">
-            <button type="button" data-device="desktop" aria-pressed="false">Desktop <span>1920 &times; 1080</span></button>
-            <button type="button" data-device="laptop" aria-pressed="false">Laptop <span>1366 &times; 768</span></button>
-            <button type="button" data-device="tablet" aria-pressed="false">Tablet <span>768 &times; 1024</span></button>
-            <button type="button" data-device="phone" aria-pressed="true">Phone <span>390 &times; 844</span></button>
+            <div class="device-control" data-device="desktop">
+              <button class="device-select" type="button" data-device="desktop" aria-pressed="false">Desktop <span>1920 &times; 1080</span></button>
+              <button class="device-toggle" type="button" data-device="desktop" aria-label="Remove desktop preview" title="Remove desktop preview">&times;</button>
+            </div>
+            <div class="device-control" data-device="laptop">
+              <button class="device-select" type="button" data-device="laptop" aria-pressed="false">Laptop <span>1366 &times; 768</span></button>
+              <button class="device-toggle" type="button" data-device="laptop" aria-label="Remove laptop preview" title="Remove laptop preview">&times;</button>
+            </div>
+            <div class="device-control" data-device="tablet">
+              <button class="device-select" type="button" data-device="tablet" aria-pressed="false">Tablet <span>768 &times; 1024</span></button>
+              <button class="device-toggle" type="button" data-device="tablet" aria-label="Remove tablet preview" title="Remove tablet preview">&times;</button>
+            </div>
+            <div class="device-control" data-device="phone">
+              <button class="device-select" type="button" data-device="phone" aria-pressed="true">Phone <span>390 &times; 844</span></button>
+              <button class="device-toggle" type="button" data-device="phone" aria-label="Remove phone preview" title="Remove phone preview">&times;</button>
+            </div>
           </div>
 
           <div class="preview-actions">
